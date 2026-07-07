@@ -1,0 +1,21 @@
+{
+  "name": "multi-market-stock-terminal",
+  "private": true,
+  "packageManager": "pnpm@10.18.1",
+  "scripts": {
+    "dev": "concurrently -n worker,api,web \"python services/worker/app/main.py\" \"python -m uvicorn app.main:app --app-dir services/api --reload --port 8000\" \"corepack pnpm --dir apps/web dev --port 3000\"",
+    "dev:web": "corepack pnpm --dir apps/web dev --port 3000",
+    "dev:worker": "python services/worker/app/main.py",
+    "build:web": "corepack pnpm --dir apps/web build",
+    "typecheck:web": "corepack pnpm --dir apps/web typecheck",
+    "api:test": "python -m pytest services/api/tests",
+    "worker:test": "python -m pytest services/worker/tests",
+    "test": "npm run typecheck:web && npm run api:test && npm run worker:test",
+    "dev:e2e": "concurrently -n worker,api,web \"python services/worker/app/main.py --source mock\" \"python -m uvicorn app.main:app --app-dir services/api --port 8000\" \"corepack pnpm --dir apps/web dev --port 3000\"",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.54.2",
+    "concurrently": "^9.2.1"
+  }
+}
